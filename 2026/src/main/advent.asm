@@ -56,26 +56,13 @@ NextGameState::
 
 	call DisableInterrupts
 
-Done:
-  jp Done
-
 	; call ClearAllSprites
 
-; 	; Initiate the next state
-; 	ld a, [wGameState]
-; 	cp 2 ; 2 = Gameplay
-; 	call z, InitGameplayState
-; 	ld a, [wGameState]
-; 	cp 1 ; 1 = Story
-; 	call z, InitStoryState
-; 	ld a, [wGameState]
-; 	and a ; 0 = Menu
-; 	call z, InitTitleScreenState
-;
-; 	; Update the next state
-; 	ld a, [wGameState]
-; 	cp 2 ; 2 = Gameplay
-; 	jp z, UpdateGameplayState
-; 	cp 1 ; 1 = Story
-; 	jp z, UpdateStoryState
-; 	jp UpdateTitleScreenState
+ 	; Initiate the next state
+ 	ld a, [wAppState]
+ 	and 0 ; 0 = Menu
+  call z, InitMenuState
+
+	; Update the next state
+	ld a, [wAppState]
+	jp UpdateMenuState

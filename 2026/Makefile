@@ -52,7 +52,8 @@ $(GENSPRITES)/%.2bpp: $(RESSPRITES)/%.png | $(GENSPRITES)
 
 # Generate background tile set, ensuring the containing directories have been created.
 $(GENBACKGROUNDS)/%.2bpp: $(RESBACKGROUNDS)/%.png | $(GENBACKGROUNDS)
-	$(GFX) -c "#FFFFFF,#cbcbcb,#414141,#000000;" -o $@ $<
+	#$(GFX) -c "#FFFFFF,#cbcbcb,#414141,#000000;" -o $@ $<
+	$(GFX) -c "#000000,#414141,#cbcbcb,#FFFFFF;" -o $@ $<
 
 # Generate background tile map *and* tile set, ensuring the containing directories
 # have been created.
