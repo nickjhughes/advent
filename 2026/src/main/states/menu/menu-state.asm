@@ -103,7 +103,7 @@ CheckA:
   and a, PAD_A
   jp z, UpdateMenuState
 PressedA:
-  ; ld a, {selected day}
-  ; ld [wAppState], a
-  ; jp NextAppState
-  jp UpdateMenuState
+  ld a, [wSelectedDay]
+  inc a ; state 0 = menu, 1+ are days
+  ld [wAppState], a
+  jp NextAppState

@@ -66,9 +66,19 @@ NextAppState::
 
  	; Initiate the next state
  	ld a, [wAppState]
- 	and 0 ; 0 = Menu
+  cp 2
+  call z, InitDay02
+  ld a, [wAppState]
+  cp 1
+  call z, InitDay01
+  ld a, [wAppState]
+ 	and a ; 0 = Menu
   call z, InitMenuState
 
 	; Update the next state
 	ld a, [wAppState]
+	cp 2
+	jp z, UpdateDay02
+	cp 1
+	jp z, UpdateDay01
 	jp UpdateMenuState
