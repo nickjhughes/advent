@@ -5,8 +5,10 @@ INCLUDE "src/main/utils/vblank.inc"
 INCLUDE "src/main/utils/sprites.inc"
 INCLUDE "src/main/utils/text.inc"
 
-SECTION "GameVariables", WRAM0
+SECTION "AppVariables", WRAM0
 
+wCurKeys::db
+wNewKeys::db
 wAppState::db
 
 SECTION "Header", ROM0[$100]
@@ -43,7 +45,7 @@ EntryPoint:
 	ld [rBGP], a
 	ld [rOBP0], a
 
-NextGameState::
+NextAppState::
 	; Do not turn the LCD off outside of VBlank
   call WaitForOneVBlank
 
