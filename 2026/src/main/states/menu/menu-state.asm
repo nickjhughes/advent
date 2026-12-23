@@ -3,18 +3,28 @@ INCLUDE "src/main/utils/macros/text-macros.inc"
 
 SECTION "MenuState", ROM0
 
-DayText::db "Day 01", 255
+Day01Text::db "Day 01", 255
 
 InitMenuState::
 	call DrawMenu
 
-	; Call our function that draws text onto background/window tiles
+	; Draw menu items
 	ld de, $9822
-	ld hl, DayText
+	ld hl, Day01Text
 	call DrawTextTilesLoop
 
+	; Set up cursor object
+  ld hl, STARTOF(OAM)
+  ld a, 8 + 16
+  ld [hli], a
+  ld a, 8 + 8
+  ld [hli], a
+  xor a
+  ld [hli], a
+  ld [hli], a
+
 	; Turn the LCD on
-	ld a, LCDC_ON  | LCDC_BG_ON
+	ld a, LCDC_ON  | LCDC_BG_ON | LCDC_OBJ_ON
 	ld [rLCDC], a
 
   ret

@@ -2,6 +2,7 @@ INCLUDE "src/main/utils/hardware.inc"
 INCLUDE "src/main/utils/background.inc"
 INCLUDE "src/main/utils/interrupts.inc"
 INCLUDE "src/main/utils/vblank.inc"
+INCLUDE "src/main/utils/sprites.inc"
 INCLUDE "src/main/utils/text.inc"
 
 SECTION "GameVariables", WRAM0
@@ -30,14 +31,17 @@ EntryPoint:
 	; Load text font into VRAM
 	call LoadTextFontIntoVRAM
 
+	; Load cursor sprite into VRAM
+	call CopyCursorSpriteTileDataIntoVram
+
 	; Turn the LCD on
-	ld a, LCDC_ON | LCDC_BG_ON
+	ld a, LCDC_ON | LCDC_BG_ON | LCDC_OBJ_ON
 	ld [rLCDC], a
 
 	; During the first (blank) frame, initialize display registers
 	ld a, %11100100
 	ld [rBGP], a
-
+	ld [rOBP0], a
 
 NextGameState::
 	; Do not turn the LCD off outside of VBlank
@@ -56,7 +60,7 @@ NextGameState::
 
 	call DisableInterrupts
 
-	; call ClearAllSprites
+	call ClearAllSprites
 
  	; Initiate the next state
  	ld a, [wAppState]

@@ -21,7 +21,7 @@ ClearBackgroundLoop:
 	jp nz, ClearBackgroundLoop
 
 	; Turn the LCD on
-	ld a, LCDC_ON  | LCDC_BG_ON
+	ld a, LCDC_ON  | LCDC_BG_ON | LCDC_OBJ_ON
 	ld [rLCDC], a
 
 	ret
